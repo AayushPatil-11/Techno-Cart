@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order - Techno-Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header p {
+            font-size: 13px;
+            color: #ccc;
+            margin-top: 4px;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        .form-container {
+            width: 90%;
+            max-width: 680px;
+            background-color: white;
+            margin: 35px auto;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 22px;
+            color: #222;
+        }
+
+        .form-container .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #222;
+            border-left: 4px solid #28a745;
+            padding-left: 10px;
+            margin: 24px 0 14px 0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 7px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+
+        input.invalid,
+        select.invalid,
+        textarea.invalid {
+            border-color: #dc3545;
+        }
+
+        input.valid,
+        select.valid,
+        textarea.valid {
+            border-color: #28a745;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 75px;
+        }
+
+        .error-msg {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-msg.visible {
+            display: block;
+        }
+
+        .radio-card-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .radio-card:hover {
+            border-color: #28a745;
+            background-color: #f9fff9;
+        }
+
+        .radio-card input[type="radio"] {
+            margin-top: 2px;
+            accent-color: #28a745;
+            flex-shrink: 0;
+        }
+
+        .radio-card .card-label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .radio-card .card-label strong {
+            font-size: 14px;
+            color: #222;
+        }
+
+        .radio-card .card-label span {
+            font-size: 12px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .radio-card.selected {
+            border-color: #28a745;
+            background-color: #f0fff3;
+        }
+
+        .radio-error {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .radio-error.visible {
+            display: block;
+        }
+
+        .sub-field {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .sub-field.visible {
+            display: block;
+        }
+
+        .sub-field .form-group {
+            margin-bottom: 12px;
+        }
+
+        .sub-field .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .promo-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .promo-row input {
+            flex: 1;
+        }
+
+        .promo-btn {
+            padding: 10px 18px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        .promo-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .promo-msg {
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .promo-msg.success {
+            color: #28a745;
+            display: block;
+        }
+
+        .promo-msg.error {
+            color: #dc3545;
+            display: block;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: #28a745;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group label a {
+            color: #28a745;
+            text-decoration: none;
+        }
+
+        .checkbox-group label a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            margin-top: 24px;
+            width: 100%;
+            padding: 13px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            font-size: 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #218838;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 14px;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 540px) {
+            .form-container {
+                padding: 22px 18px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Techno-Cart</h1>
+        <p>Your One-Stop Electronics Store</p>
+    </header>
+
+    <div class="form-container">
+        <h2>Place Your Order</h2>
+        <p class="subtitle">Complete the details below to confirm your purchase</p>
+
+        <form id="orderForm" action="#" method="post" novalidate>
+
+            <p class="section-title">Order Details</p>
+                <div class="form-group">
+                    <label for="gift-wrap">Gift Wrap</label>
+                    <select id="gift-wrap" name="gift_wrap">
+                        <option value="none">No Gift Wrap</option>
+                        <option value="standard">Standard (₹49)</option>
+                        <option value="premium">Premium (₹99)</option>
+                    </select>
+                </div>
+
+            <div class="form-group">
+                <label for="order-notes">Order Notes <span style="font-weight:normal; color:#888;">(optional)</span></label>
+                <textarea id="order-notes" name="order_notes" placeholder="Any special instructions for your order..."></textarea>
+            </div>
+
+            <p class="section-title">Delivery Type</p>
+
+            <div class="radio-card-group" id="delivery-group">
+                <label class="radio-card" id="card-standard">
+                    <input type="radio" name="delivery" value="standard">
+                    <div class="card-label">
+                        <strong>Standard Delivery</strong>
+                        <span>5–7 business days &nbsp;•&nbsp; Free</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-express">
+                    <input type="radio" name="delivery" value="express">
+                    <div class="card-label">
+                        <strong>Express Delivery</strong>
+                        <span>2–3 business days &nbsp;•&nbsp; ₹99</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-sameday">
+                    <input type="radio" name="delivery" value="sameday">
+                    <div class="card-label">
+                        <strong>Same Day Delivery</strong>
+                        <span>Delivered today &nbsp;•&nbsp; ₹199 &nbsp;•&nbsp; Order before 12 PM</span>
+                    </div>
+                </label>
+            </div>
+            <span class="radio-error" id="delivery-error">Please select a delivery type.</span>
+
+            <p class="section-title">Payment Method</p>
+
+            <div class="radio-card-group" id="payment-group">
+                <label class="radio-card" id="card-cod">
+                    <input type="radio" name="payment" value="cod">
+                    <div class="card-label">
+                        <strong>Cash on Delivery</strong>
+                        <span>Pay when your order arrives</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-upi">
+                    <input type="radio" name="payment" value="upi">
+                    <div class="card-label">
+                        <strong>UPI</strong>
+                        <span>GPay, PhonePe, Paytm, BHIM & more</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-card">
+                    <input type="radio" name="payment" value="card">
+                    <div class="card-label">
+                        <strong>Credit / Debit Card</strong>
+                        <span>Visa, Mastercard, RuPay</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-netbanking">
+                    <input type="radio" name="payment" value="netbanking">
+                    <div class="card-label">
+                        <strong>Net Banking</strong>
+                        <span>All major Indian banks supported</span>
+                    </div>
+                </label>
+            </div>
+            <span class="radio-error" id="payment-error">Please select a payment method.</span>
+
+            <div class="sub-field" id="upi-field">
+                <div class="form-group">
+                    <label for="upi-id">UPI ID</label>
+                    <input type="text" id="upi-id" name="upi_id" placeholder="e.g. name@upi">
+                    <span class="error-msg" id="upi-id-error">Please enter a valid UPI ID (e.g. name@upi).</span>
+                </div>
+            </div>
+
+            <div class="sub-field" id="card-field">
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" name="card_number" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                    <span class="error-msg" id="card-number-error">Enter a valid 16-digit card number.</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-expiry">Expiry Date</label>
+                        <input type="text" id="card-expiry" name="card_expiry" placeholder="MM/YY" maxlength="5">
+                        <span class="error-msg" id="card-expiry-error">Enter a valid expiry date (MM/YY).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvv">CVV</label>
+                        <input type="text" id="card-cvv" name="card_cvv" placeholder="CVV" maxlength="3">
+                        <span class="error-msg" id="card-cvv-error">Enter a valid 3-digit CVV.</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" name="card_name" placeholder="As printed on card">
+                    <span class="error-msg" id="card-name-error">Please enter the name on your card.</span>
+                </div>
+            </div>
+
+            <div class="sub-field" id="netbanking-field">
+                <div class="form-group">
+                    <label for="bank">Select Bank</label>
+                    <select id="bank" name="bank">
+                        <option value="" disabled selected>Choose your bank</option>
+                        <option>State Bank of India</option>
+                        <option>HDFC Bank</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                        <option>Kotak Mahindra Bank</option>
+                        <option>Punjab National Bank</option>
+                        <option>Bank of Baroda</option>
+                        <option>Canara Bank</option>
+                        <option>Union Bank of India</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="error-msg" id="bank-error">Please select your bank.</span>
+                </div>
+            </div>
+
+            <p class="section-title">Promo Code</p>
+
+            <div class="form-group">
+                <div class="promo-row">
+                    <input type="text" id="promo-code" name="promo_code" placeholder="Enter promo code (optional)">
+                    <button type="button" class="promo-btn" onclick="applyPromo()">Apply</button>
+                </div>
+                <span class="promo-msg" id="promo-msg"></span>
+            </div>
+
+            <p class="section-title">Confirm Order</p>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Return Policy</a></label>
+                </div>
+                <span class="error-msg" id="terms-error" style="margin-top:6px;">You must agree before placing your order.</span>
+            </div>
+
+            <input type="submit" class="submit-btn" value="Place Order">
+
+        </form>
+
+        <a href="Techno-Cart.html" class="back-home">← Back to Home Page</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Techno-Cart | All Rights Reserved</p>
+    </footer>
+
+    <script>
+if(!localStorage.getItem("loggedInUser"))
+{
+    alert("Please sign in first.");
+    window.location.href = "Signin.html";
+}
+        function setError(fieldId, errorId) {
+            var field = document.getElementById(fieldId);
+            var error = document.getElementById(errorId);
+            if (field) { field.classList.remove('valid'); field.classList.add('invalid'); }
+            if (error) { error.classList.add('visible'); }
+        }
+
+        function setValid(fieldId, errorId) {
+            var field = document.getElementById(fieldId);
+            var error = document.getElementById(errorId);
+            if (field) { field.classList.remove('invalid'); field.classList.add('valid'); }
+            if (error) { error.classList.remove('visible'); }
+        }
+
+        var upiRegex = /^[a-zA-Z0-9._\-]+@[a-zA-Z0-9]+$/;
+
+
+        document.querySelectorAll('input[name="payment"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.getElementById('upi-field').classList.remove('visible');
+                document.getElementById('card-field').classList.remove('visible');
+                document.getElementById('netbanking-field').classList.remove('visible');
+                document.getElementById('payment-error').classList.remove('visible');
+
+                document.querySelectorAll('.radio-card').forEach(function (c) { c.classList.remove('selected'); });
+                radio.closest('.radio-card').classList.add('selected');
+
+                if (this.value === 'upi') document.getElementById('upi-field').classList.add('visible');
+                if (this.value === 'card') document.getElementById('card-field').classList.add('visible');
+                if (this.value === 'netbanking') document.getElementById('netbanking-field').classList.add('visible');
+            });
+        });
+
+        document.querySelectorAll('input[name="delivery"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.getElementById('delivery-error').classList.remove('visible');
+                document.querySelectorAll('#delivery-group .radio-card').forEach(function (c) { c.classList.remove('selected'); });
+                radio.closest('.radio-card').classList.add('selected');
+            });
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let isValid = true;
+
+    var deliverySelected =
+    document.querySelector('input[name="delivery"]:checked');
+
+    if (!deliverySelected) {
+        document.getElementById('delivery-error')
+        .classList.add('visible');
+        isValid = false;
+    }
+
+    var paymentSelected =
+    document.querySelector('input[name="payment"]:checked');
+
+    if (!paymentSelected) {
+        document.getElementById('payment-error')
+        .classList.add('visible');
+        isValid = false;
+    }
+
+    if (paymentSelected) {
+
+        if (paymentSelected.value === 'upi') {
+
+            var upiId =
+            document.getElementById('upi-id')
+            .value.trim();
+
+            if (!upiRegex.test(upiId)) {
+                setError('upi-id','upi-id-error');
+                isValid = false;
+            }
+        }
+
+        if (paymentSelected.value === 'card') {
+
+            var cardNumber =
+            document.getElementById('card-number')
+            .value.replace(/\s/g,'');
+
+            if (!/^\d{16}$/.test(cardNumber)) {
+                setError('card-number',
+                         'card-number-error');
+                isValid = false;
+            }
+
+            var cvv =
+            document.getElementById('card-cvv')
+            .value;
+
+            if (!/^\d{3}$/.test(cvv)) {
+                setError('card-cvv',
+                         'card-cvv-error');
+                isValid = false;
+            }
+
+            var cardName =
+            document.getElementById('card-name')
+            .value.trim();
+
+            if (cardName === '') {
+                setError('card-name',
+                         'card-name-error');
+                isValid = false;
+            }
+        }
+
+        if (paymentSelected.value === 'netbanking') {
+
+            var bank =
+            document.getElementById('bank').value;
+
+            if (bank === '') {
+                setError('bank','bank-error');
+                isValid = false;
+            }
+        }
+    }
+
+    if (!document.getElementById('terms').checked) {
+
+        document.getElementById('terms-error')
+        .classList.add('visible');
+
+        isValid = false;
+    }
+
+    if (isValid) {
+
+        alert('Order placed successfully!');
+
+        localStorage.removeItem('cart');
+
+        window.location.href =
+        'Techno-Cart.html';
+    }
+});
+    </script>
+
+</body>
+</html>

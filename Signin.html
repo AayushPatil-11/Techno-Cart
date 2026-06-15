@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Techno-Cart</title>
+    <link rel="stylesheet" href="Signin.css">
+</head>
+<body>
+
+    <header>
+        <h1>Techno-Cart</h1>
+        <p>Your One-Stop Electronics Store</p>
+    </header>
+
+    <div class="page-body">
+        <div class="form-wrapper">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to your Techno-Cart account</p>
+
+            <form id="signinForm" action="signin.php" method="post" novalidate>
+
+                <div class="form-group">
+                    <label for="identifier">Email or Phone Number</label>
+                    <input type="text" id="identifier" name="identifier" placeholder="Enter your email or phone number">
+                    <span class="error-msg" id="identifier-error">Please enter a valid email address or 10-digit phone number.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                        <span class="toggle-password" onclick="togglePassword('password', this)">👁</span>
+                    </div>
+                    <span class="error-msg" id="password-error">Password cannot be empty.</span>
+                </div>
+
+                <a href="#" class="forgot-link">Forgot password?</a>
+
+                <input type="submit" class="submit-btn" value="Sign In">
+
+            </form>
+
+            <div class="divider">or</div>
+
+            <div class="register-box">
+                <p>Don't have an account yet?</p>
+                <a href="Register.html" class="btn-register">Create an Account</a>
+            </div>
+
+            <a href="Techno-Cart.html" class="back-home">← Back to Home Page</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Techno-Cart | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function togglePassword(fieldId, icon) {
+            var field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                field.type = 'password';
+                icon.textContent = '👁';
+            }
+        }
+
+        var emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+        var phoneRegex = /^(\+91[\s\-]?)?[6-9]\d{9}$/;
+
+        function setError(fieldId, errorId) {
+            document.getElementById(fieldId).classList.remove('valid');
+            document.getElementById(fieldId).classList.add('invalid');
+            document.getElementById(errorId).classList.add('visible');
+        }
+
+        function setValid(fieldId, errorId) {
+            document.getElementById(fieldId).classList.remove('invalid');
+            document.getElementById(fieldId).classList.add('valid');
+            document.getElementById(errorId).classList.remove('visible');
+        }
+
+        document.getElementById('identifier').addEventListener('input', function () {
+            var val = this.value.trim();
+            if (emailRegex.test(val) || phoneRegex.test(val)) {
+                setValid('identifier', 'identifier-error');
+            } else {
+                setError('identifier', 'identifier-error');
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function () {
+            if (this.value === '') {
+                setError('password', 'password-error');
+            } else {
+                setValid('password', 'password-error');
+            }
+        });
+
+        document.getElementById('signinForm').addEventListener('submit', function (e) {
+            var isValid = true;
+
+            var identifier = document.getElementById('identifier').value.trim();
+            if (!emailRegex.test(identifier) && !phoneRegex.test(identifier)) {
+                setError('identifier', 'identifier-error');
+                isValid = false;
+            } else {
+                setValid('identifier', 'identifier-error');
+            }
+
+            var password = document.getElementById('password').value;
+            if (password === '') {
+                setError('password', 'password-error');
+                isValid = false;
+            } else {
+                setValid('password', 'password-error');
+            }
+
+       if (isValid) {
+    return true;
+}
+        });
+    </script>
+
+</body>
+</html>

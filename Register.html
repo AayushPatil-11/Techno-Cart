@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Techno-Cart</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <header>
+        <h1>Techno-Cart</h1>
+        <p>Your One-Stop Electronics Store</p>
+    </header>
+
+    <div class="form-wrapper">
+        <h2>Create an Account</h2>
+
+        <form action="register.php" method="post" id="registerForm" novalidate>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" name="firstname" placeholder="First name">
+                    <span class="error-msg" id="firstname-error">First name is required.</span>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" name="lastname" placeholder="Last name">
+                    <span class="error-msg" id="lastname-error">Last name is required.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address">
+                <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX">
+                <span class="error-msg" id="phone-error">Enter a valid 10-digit Indian phone number.</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Create a password">
+                        <span class="toggle-password" onclick="togglePassword('password', this)">👁</span>
+                    </div>
+                    <span class="error-msg" id="password-error">Password must be at least 8 characters with 1 uppercase letter, 1 number, and 1 special character.</span>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter password">
+                        <span class="toggle-password" onclick="togglePassword('confirm-password', this)">👁</span>
+                    </div>
+                    <span class="error-msg" id="confirm-password-error">Passwords do not match.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob">
+                <span class="error-msg" id="dob-error">Please enter your date of birth.</span>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-group">
+                    <input type="radio" id="male" name="gender" value="Male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+                </div>
+                <span class="gender-error" id="gender-error">Please select a gender option.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" name="address" placeholder="House / Flat No., Street, Area"></textarea>
+                <span class="error-msg" id="address-error">Please enter your delivery address.</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="City">
+                    <span class="error-msg" id="city-error">City is required.</span>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">PIN Code</label>
+                    <input type="text" id="pincode" name="pincode" placeholder="6-digit PIN code" maxlength="6">
+                    <span class="error-msg" id="pincode-error">Enter a valid 6-digit PIN code.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="state">State</label>
+                <select id="state" name="state">
+                    <option value="" disabled selected>Select your state</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Delhi</option>
+                </select>
+                <span class="error-msg" id="state-error">Please select your state.</span>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <label for="terms">I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                <span class="error-msg" id="terms-error">You must agree to the Terms and Conditions.</span>
+            </div>
+
+            <input type="submit" class="submit-btn" value="Create Account">
+
+        </form>
+
+        <p class="signin-link">Already have an account? <a href="#">Sign In</a></p>
+        <a href="Techno-Cart.html" class="back-home">← Back to Home Page</a>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Techno-Cart | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function togglePassword(fieldId, icon) {
+            var field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.textContent = '🙈';
+            } else {
+                field.type = 'password';
+                icon.textContent = '👁';
+            }
+        }
+
+        function setError(fieldId, errorId) {
+            var field = document.getElementById(fieldId);
+            var error = document.getElementById(errorId);
+            field.classList.remove('valid');
+            field.classList.add('invalid');
+            error.classList.add('visible');
+        }
+
+        function setValid(fieldId, errorId) {
+            var field = document.getElementById(fieldId);
+            var error = document.getElementById(errorId);
+            field.classList.remove('invalid');
+            field.classList.add('valid');
+            error.classList.remove('visible');
+        }
+
+        function clearFieldState(fieldId, errorId) {
+            var field = document.getElementById(fieldId);
+            var error = document.getElementById(errorId);
+            field.classList.remove('invalid', 'valid');
+            error.classList.remove('visible');
+        }
+
+        var emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+        var phoneRegex = /^(\+91[\s\-]?)?[6-9]\d{9}$/;
+        var passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~])[A-Za-z\d!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]{8,}$/;
+        var pincodeRegex = /^\d{6}$/;
+
+        document.getElementById('firstname').addEventListener('input', function () {
+            if (this.value.trim() === '') {
+                setError('firstname', 'firstname-error');
+            } else {
+                setValid('firstname', 'firstname-error');
+            }
+        });
+
+        document.getElementById('lastname').addEventListener('input', function () {
+            if (this.value.trim() === '') {
+                setError('lastname', 'lastname-error');
+            } else {
+                setValid('lastname', 'lastname-error');
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function () {
+            if (!emailRegex.test(this.value.trim())) {
+                setError('email', 'email-error');
+            } else {
+                setValid('email', 'email-error');
+            }
+        });
+
+        document.getElementById('phone').addEventListener('input', function () {
+            if (!phoneRegex.test(this.value.trim())) {
+                setError('phone', 'phone-error');
+            } else {
+                setValid('phone', 'phone-error');
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function () {
+            if (!passwordRegex.test(this.value)) {
+                setError('password', 'password-error');
+            } else {
+                setValid('password', 'password-error');
+            }
+            var confirm = document.getElementById('confirm-password');
+            if (confirm.value !== '') {
+                if (confirm.value !== this.value) {
+                    setError('confirm-password', 'confirm-password-error');
+                } else {
+                    setValid('confirm-password', 'confirm-password-error');
+                }
+            }
+        });
+
+        document.getElementById('confirm-password').addEventListener('input', function () {
+            var password = document.getElementById('password').value;
+            if (this.value !== password) {
+                setError('confirm-password', 'confirm-password-error');
+            } else {
+                setValid('confirm-password', 'confirm-password-error');
+            }
+        });
+
+        document.getElementById('dob').addEventListener('change', function () {
+            if (this.value === '') {
+                setError('dob', 'dob-error');
+            } else {
+                setValid('dob', 'dob-error');
+            }
+        });
+
+        document.getElementById('address').addEventListener('input', function () {
+            if (this.value.trim() === '') {
+                setError('address', 'address-error');
+            } else {
+                setValid('address', 'address-error');
+            }
+        });
+
+        document.getElementById('city').addEventListener('input', function () {
+            if (this.value.trim() === '') {
+                setError('city', 'city-error');
+            } else {
+                setValid('city', 'city-error');
+            }
+        });
+
+        document.getElementById('pincode').addEventListener('input', function () {
+            if (!pincodeRegex.test(this.value.trim())) {
+                setError('pincode', 'pincode-error');
+            } else {
+                setValid('pincode', 'pincode-error');
+            }
+        });
+
+        document.getElementById('state').addEventListener('change', function () {
+            if (this.value === '') {
+                setError('state', 'state-error');
+            } else {
+                setValid('state', 'state-error');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var isValid = true;
+
+            var firstname = document.getElementById('firstname').value.trim();
+            if (firstname === '') {
+                setError('firstname', 'firstname-error');
+                isValid = false;
+            } else {
+                setValid('firstname', 'firstname-error');
+            }
+
+            var lastname = document.getElementById('lastname').value.trim();
+            if (lastname === '') {
+                setError('lastname', 'lastname-error');
+                isValid = false;
+            } else {
+                setValid('lastname', 'lastname-error');
+            }
+
+            var email = document.getElementById('email').value.trim();
+            if (!emailRegex.test(email)) {
+                setError('email', 'email-error');
+                isValid = false;
+            } else {
+                setValid('email', 'email-error');
+            }
+
+            var phone = document.getElementById('phone').value.trim();
+            if (!phoneRegex.test(phone)) {
+                setError('phone', 'phone-error');
+                isValid = false;
+            } else {
+                setValid('phone', 'phone-error');
+            }
+
+            var password = document.getElementById('password').value;
+            if (!passwordRegex.test(password)) {
+                setError('password', 'password-error');
+                isValid = false;
+            } else {
+                setValid('password', 'password-error');
+            }
+
+            var confirmPassword = document.getElementById('confirm-password').value;
+            if (confirmPassword !== password) {
+                setError('confirm-password', 'confirm-password-error');
+                isValid = false;
+            } else {
+                setValid('confirm-password', 'confirm-password-error');
+            }
+
+            var dob = document.getElementById('dob').value;
+            if (dob === '') {
+                setError('dob', 'dob-error');
+                isValid = false;
+            } else {
+                setValid('dob', 'dob-error');
+            }
+
+            var genderSelected = document.querySelector('input[name="gender"]:checked');
+            var genderError = document.getElementById('gender-error');
+            if (!genderSelected) {
+                genderError.classList.add('visible');
+                isValid = false;
+            } else {
+                genderError.classList.remove('visible');
+            }
+
+            var address = document.getElementById('address').value.trim();
+            if (address === '') {
+                setError('address', 'address-error');
+                isValid = false;
+            } else {
+                setValid('address', 'address-error');
+            }
+
+            var city = document.getElementById('city').value.trim();
+            if (city === '') {
+                setError('city', 'city-error');
+                isValid = false;
+            } else {
+                setValid('city', 'city-error');
+            }
+
+            var pincode = document.getElementById('pincode').value.trim();
+            if (!pincodeRegex.test(pincode)) {
+                setError('pincode', 'pincode-error');
+                isValid = false;
+            } else {
+                setValid('pincode', 'pincode-error');
+            }
+
+            var state = document.getElementById('state').value;
+            if (state === '') {
+                setError('state', 'state-error');
+                isValid = false;
+            } else {
+                setValid('state', 'state-error');
+            }
+
+            var terms = document.getElementById('terms').checked;
+            var termsError = document.getElementById('terms-error');
+            if (!terms) {
+                termsError.classList.add('visible');
+                isValid = false;
+            } else {
+                termsError.classList.remove('visible');
+            }
+
+            if (isValid) {
+    this.submit();
+}
+        });
+    </script>
+
+</body>
+</html>

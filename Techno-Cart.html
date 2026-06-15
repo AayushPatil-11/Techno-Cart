@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techno-Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+      header {
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        #navbar {
+    background-color: #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left {
+    display: flex;
+}
+
+.nav-left a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+}
+
+.nav-left a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.nav-right {
+    padding-right: 20px;
+}
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: auto;
+        }
+
+        .product {
+            float: left;
+            width: 31.33%;
+            margin: 1%;
+            box-sizing: border-box;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 10px 0;
+        }
+
+        .contact-section {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        h2, p {
+            margin-bottom: 10px;
+        }
+
+        .btn-group {
+            width: 100%;
+            overflow: auto;
+            margin-top: 10px;
+        }
+
+        .btn-group input[type="button"] {
+            float: left;
+            width: 48%;
+            margin: 1%;
+            box-sizing: border-box;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn-group input[type="button"]:hover {
+            background-color: #218838;
+        }
+
+        #insta {
+            color: #E1306C;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #insta:hover {
+            color: #c1353c;
+            text-decoration: underline;
+        }
+
+        #insta:active {
+            color: #060001;
+        }
+
+
+    .auth-buttons {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+
+    display: flex;
+    gap: 10px;
+}
+
+.cart-link {
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 14px 20px;
+    display: inline-block;
+}
+
+.cart-link:link,
+.cart-link:visited {
+    color: white;
+    text-decoration: none;
+}
+
+.cart-link:hover,
+.cart-link:hover span {
+    color: #ff9800;
+    text-decoration: underline;
+}
+
+.cart-link span {
+    color: #ff9800;
+}
+
+.btn-signin {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-signin:hover {
+    background-color: #218838;
+}
+
+.btn-register {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+#auth-buttons button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#auth-buttons button:hover {
+    background-color: #c82333;
+}
+
+.btn-register:hover {
+    background-color: #5a6268;
+}
+
+        
+        @media (max-width: 768px) {
+            .product {
+                width: 48%;
+                margin: 1%;
+            }
+
+            #navbar a {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .btn-group input[type="button"] {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .auth-buttons {
+                padding: 6px 10px;
+            }
+
+            .btn-signin, .btn-register {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+
+            .contact-section {
+                margin: 10px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            #navbar {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            #navbar a {
+                float: none;
+                flex: 1 1 auto;
+                text-align: center;
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .product {
+                width: 96%;
+                margin: 2% auto;
+                float: none;
+                display: block;
+            }
+
+            .product img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .btn-group input[type="button"] {
+                width: 98%;
+                margin: 2% 0;
+                float: none;
+                display: block;
+                font-size: 15px;
+            }
+
+            .btn-group a {
+                display: block;
+                width: 98%;
+            }
+
+            .auth-buttons {
+                float: none;
+                justify-content: center;
+                padding: 6px 8px;
+                gap: 5px;
+            }
+
+            .btn-signin, .btn-register {
+                font-size: 13px;
+                padding: 7px 10px;
+            }
+
+            .contact-section {
+                margin: 10px 8px;
+                padding: 12px;
+            }
+
+            .contact-section p {
+                font-size: 14px;
+            }
+
+            footer p {
+                font-size: 13px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="home">Techno-Cart</h1>
+        <p>Your One-Stop Electronics Store</p>
+        <div class="auth-buttons">
+    <div id="auth-buttons">
+    <button class="btn-signin"
+        onclick="window.location.href='Signin.html'">
+            Sign In
+    </button>
+
+    <button class="btn-register"
+        onclick="window.location.href='Register.html'">
+            Register
+    </button>
+</div>
+    </div>
+    </header>
+
+   <div id="navbar">
+
+    <div class="nav-left">
+        <a href="Techno-Cart.html#home">Home</a>
+        <a href="Accessories.html#accessories" target="_blank">Accessories</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-right">
+        <a href="Cart.html" class="cart-link">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </a>
+    </div>
+
+</div>
+
+    <div class="container">
+
+        <div class="product" id="phone">
+            <h2>Smartphone</h2>
+            <img src="TC images/phone.png" alt="Smartphone">
+            <p id="cost">₹19,999</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Smartphone',19999,'TC images/phone.png')">
+             <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Laptop</h2>
+            <img src="TC images/laptop.png" alt="Laptop">
+            <p>₹59,999</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Laptop',59999,'TC images/laptop.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Wireless Earbuds</h2>
+            <img src="TC images/earbuds.png" alt="Wireless Earbuds">
+            <p>₹2,999</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Wireless Earbuds',2999,'TC images/earbuds.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Smartwatch</h2>
+            <img src="TC images/smartwatch.png" alt="Smartwatch">
+            <p>₹4,999</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Smartwatch',4999,'TC images/smartwatch.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Bluetooth Speaker</h2>
+            <img src="TC images/bluetooth.png" alt="Bluetooth Speaker">
+            <p>₹1,499</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Bluetooth Speaker',1499,'TC images/bluetooth.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Gaming Mouse</h2>
+            <img src="TC images/gaming_mouse.png" alt="Gaming Mouse">
+            <p>₹899</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Gaming Mouse',899,'TC images/gaming_mouse.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Keyboard</h2>
+            <img src="TC images/keyboard.png" alt="Keyboard">
+            <p>₹1,299</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Keyboard',1299,'TC images/keyboard.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Power Bank</h2>
+            <img src="TC images/power_bank.png" alt="Power Bank">
+            <p>₹1,099</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Power Bank',1099,'TC images/power_bank.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>Headphone</h2>
+            <img src="TC images/headphone.png" alt="Headphone">
+            <p>₹1,799</p>
+            <div class="btn-group">
+            <input type="button" value="Add to Cart" onclick="addToCart('Headphone',1799,'TC images/headphone.png')">
+            <a href="Buy.html" target="_blank"><input type="button" value="Buy Now"></a>
+            </div>  
+        </div>
+
+    </div>
+
+    <div class="contact-section" id="contact">
+        <p style="font-size: 20px; text-decoration: underline; font-family: Georgia, 'Times New Roman', Times, serif;">Contact us:</p>
+        <p><a href="mailto:info@technocart.com">Send Email</a></p>
+        <p>Phone: +91 12345 67890</p>
+        <p><a id="insta" href="https://www.instagram.com/" target="_blank">Instagram</a></p>
+        <p>Address: 123 Tech Street, Silicon Valley, KA</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Techno-Cart | All Rights Reserved</p>
+    </footer>
+<script>
+
+function addToCart(name, price, image)
+{
+    if(!localStorage.getItem("loggedInUser"))
+    {
+        alert("Please sign in first to add items to cart.");
+        window.location.href = "Signin.html";
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price,
+        image: image,
+        quantity: 1
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Added to cart!");
+}
+function updateCartCount()
+{
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    document.getElementById("cartCount").innerHTML =
+    cart.length;
+}
+
+updateCartCount();
+console.log("JS reached here");
+
+const user = localStorage.getItem("loggedInUser");
+console.log("User =", user);
+
+if (user) {
+    console.log("Inside if block");
+    document.getElementById("auth-buttons").innerHTML =
+        "Welcome, " + user + " <button onclick='logout()'>Logout</button>";
+}
+
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("cart");
+    location.reload();
+}
+document.querySelectorAll('a[href="Buy.html"]').forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        if (!localStorage.getItem("loggedInUser")) {
+            event.preventDefault(); // stop opening Buy.html
+            alert("Please sign in first to continue purchase.");
+            window.location.href = "Signin.html";
+        }
+    });
+});
+</script>
+</body>
+</html>
